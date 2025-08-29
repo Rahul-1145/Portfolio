@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rahul Ingle - Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutral Professional -->
+    <!-- Application Structure Plan: A single-page portfolio with a sticky navigation bar for easy exploration. The structure is thematic (About, Skills, Experience, Education) rather than linear, allowing recruiters to quickly access the information they need. An interactive skills dashboard and an education chart make the data more digestible and visually engaging, which is more effective for usability than a plain text resume. -->
+    <!-- Visualization & Content Choices: 
+        - Education Scores (CGPA/Percentages): Goal is to compare academic performance. A Bar Chart (Chart.js) is used for instant visual comparison, which is faster than reading text. Interaction includes tooltips on hover for exact scores.
+        - Technical Skills: Goal is to organize and inform. A categorized grid (HTML/Tailwind) is used instead of a list for better visual structure and scannability.
+        - Education History: Goal is to show progression. A vertical timeline (HTML/Tailwind) is more engaging and clearly illustrates the chronological flow of education.
+        - Project: Goal is to showcase practical experience. A card-based layout cleanly organizes project details and is easily scalable for future projects.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+            color: #3D405B;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .nav-link {
+            transition: color 0.3s;
+        }
+        .nav-link:hover {
+            color: #81B29A;
+        }
+        .skill-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header & Navigation -->
+    <header id="header" class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-[#3D405B]">Rahul C. Ingle</h1>
+            <nav class="hidden md:flex space-x-8">
+                <a href="#about" class="nav-link text-lg font-medium text-gray-600">About</a>
+                <a href="#skills" class="nav-link text-lg font-medium text-gray-600">Skills</a>
+                <a href="#projects" class="nav-link text-lg font-medium text-gray-600">Projects</a>
+                <a href="#education" class="nav-link text-lg font-medium text-gray-600">Education</a>
+            </nav>
+            <a href="mailto:inglerahul114@gmail.com" class="hidden md:block bg-[#81B29A] text-white px-4 py-2 rounded-md hover:bg-[#6A9C80] transition">Contact Me</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-12">
+
+        <!-- Hero Section -->
+        <section id="hero" class="text-center py-20">
+            <h2 class="text-5xl md:text-6xl font-bold leading-tight">Aspiring Software Developer</h2>
+            <p class="mt-4 text-xl text-gray-600 max-w-3xl mx-auto">A motivated BCA graduate passionate about leveraging technology to solve problems and create user-friendly applications.</p>
+            <div class="mt-8 flex justify-center space-x-4">
+                <a href="https://www.linkedin.com/in/rahul-ingle-97338a247" target="_blank" class="bg-[#F2CC8F] text-[#3D405B] font-bold py-3 px-6 rounded-lg hover:bg-[#E0C18A] transition">LinkedIn</a>
+                <a href="https://github.com/Rahul-1145/" target="_blank" class="bg-gray-800 text-white font-bold py-3 px-6 rounded-lg hover:bg-gray-700 transition">GitHub</a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-20">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold">About Me</h3>
+                <p class="text-lg text-gray-500 mt-2">A brief introduction to my professional background and skills.</p>
+            </div>
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h4 class="text-2xl font-bold mb-4">Professional Summary</h4>
+                    <p class="text-gray-700 leading-relaxed">
+                        I am a highly motivated and responsible BCA graduate with a strong foundation in software development. Proficient in a range of technologies including Java, Python, PHP, and SQL, I am passionate about creating intuitive and efficient applications. I am eager to apply my technical and interpersonal skills to a challenging role in the tech industry.
+                    </p>
+                </div>
+                <div class="bg-white p-8 rounded-lg shadow-md">
+                    <h4 class="text-2xl font-bold mb-4">Core Competencies</h4>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="text-[#81B29A] mr-3">✔</span> Communication Skills</li>
+                        <li class="flex items-center"><span class="text-[#81B29A] mr-3">✔</span> Time Management</li>
+                        <li class="flex items-center"><span class="text-[#81B29A] mr-3">✔</span> Critical Situation Handling</li>
+                        <li class="flex items-center"><span class="text-[#81B29A] mr-3">✔</span> Self-Motivated</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="py-20 bg-white rounded-lg shadow-lg">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold">Technical Skills</h3>
+                <p class="text-lg text-gray-500 mt-2">A showcase of my technical proficiency across various domains.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-8">
+                <div class="skill-card bg-[#FDFBF7] p-6 rounded-lg text-center">
+                    <h4 class="text-xl font-bold mb-3">Programming Languages</h4>
+                    <p class="text-gray-600">Java, Python, PHP, JavaScript, SQL</p>
+                </div>
+                <div class="skill-card bg-[#FDFBF7] p-6 rounded-lg text-center">
+                    <h4 class="text-xl font-bold mb-3">Web Technologies</h4>
+                    <p class="text-gray-600">HTML, CSS</p>
+                </div>
+                <div class="skill-card bg-[#FDFBF7] p-6 rounded-lg text-center">
+                    <h4 class="text-xl font-bold mb-3">Database</h4>
+                    <p class="text-gray-600">MySQL</p>
+                </div>
+                <div class="skill-card bg-[#FDFBF7] p-6 rounded-lg text-center">
+                    <h4 class="text-xl font-bold mb-3">Version Control</h4>
+                    <p class="text-gray-600">Git</p>
+                </div>
+            </div>
+             <div class="mt-12 px-8">
+                <h4 class="text-2xl font-bold text-center mb-4">Certifications</h4>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-8">
+                    <div class="text-center p-4 bg-[#FDFBF7] rounded-lg">
+                        <p class="font-semibold text-lg">Python Programming</p>
+                        <p class="text-gray-500">Coding Seekho</p>
+                    </div>
+                    <div class="text-center p-4 bg-[#FDFBF7] rounded-lg">
+                        <p class="font-semibold text-lg">Full Stack Developer Boot Camp</p>
+                        <p class="text-gray-500">GeeksforGeeks</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-20">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold">Projects</h3>
+                <p class="text-lg text-gray-500 mt-2">An example of my practical application development skills.</p>
+            </div>
+            <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-xl overflow-hidden">
+                <div class="p-8">
+                    <h4 class="text-2xl font-bold">Home Rental System</h4>
+                    <div class="flex flex-wrap gap-2 my-4">
+                        <span class="bg-[#E07A5F] text-white text-sm font-medium px-3 py-1 rounded-full">PHP</span>
+                        <span class="bg-[#E07A5F] text-white text-sm font-medium px-3 py-1 rounded-full">MySQL</span>
+                    </div>
+                    <p class="text-gray-700 leading-relaxed">
+                        Developed a full-stack Home Rental System designed to connect property owners with potential tenants. The application features three distinct user panels (Admin, Owner, Tenant) to manage listings, user accounts, and rental agreements. Key functionalities include property listing for owners, browsing and renting for tenants, and a review submission system. An administrative panel provides comprehensive oversight for managing all users and properties on the platform.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section id="education" class="py-20">
+            <div class="text-center mb-12">
+                <h3 class="text-4xl font-bold">Education & Academic Performance</h3>
+                <p class="text-lg text-gray-500 mt-2">My academic journey and key achievements.</p>
+            </div>
+            <div class="grid lg:grid-cols-2 gap-12 items-start">
+                <!-- Timeline -->
+                <div>
+                    <div class="relative border-l-4 border-[#81B29A] ml-4">
+                        <div class="mb-10 ml-8">
+                            <div class="absolute -left-5 mt-1.5 w-8 h-8 bg-[#F2CC8F] rounded-full border-4 border-white"></div>
+                            <h4 class="text-xl font-bold">Bachelor of Computer Applications (BCA)</h4>
+                            <p class="text-gray-600">D. P. Bhosale College, Koregaon</p>
+                            <p class="text-sm text-gray-500">CGPA: 8.59/10</p>
+                        </div>
+                        <div class="mb-10 ml-8">
+                            <div class="absolute -left-5 mt-1.5 w-8 h-8 bg-[#F2CC8F] rounded-full border-4 border-white"></div>
+                            <h4 class="text-xl font-bold">Higher Secondary Certificate (HSC)</h4>
+                            <p class="text-gray-600">Shahjiraje Mahavidyalaya, Khatav</p>
+                            <p class="text-sm text-gray-500">Percentage: 59.00%</p>
+                        </div>
+                        <div class="ml-8">
+                            <div class="absolute -left-5 mt-1.5 w-8 h-8 bg-[#F2CC8F] rounded-full border-4 border-white"></div>
+                            <h4 class="text-xl font-bold">Secondary School Certificate (SSC)</h4>
+                            <p class="text-gray-600">Shri Laxmi Narayan English School, Khatav</p>
+                            <p class="text-sm text-gray-500">Percentage: 87.80%</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Chart -->
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <h4 class="text-2xl font-bold text-center mb-4">Academic Scores Overview</h4>
+                    <div class="chart-container">
+                        <canvas id="educationChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 Rahul Chandrakant Ingle. All Rights Reserved.</p>
+            <div class="mt-4 flex justify-center space-x-4">
+                <a href="https://www.linkedin.com/in/rahul-ingle-97338a247" target="_blank" class="hover:text-[#F2CC8F] transition">LinkedIn</a>
+                <span>&bull;</span>
+                <a href="https://github.com/Rahul-1145/" target="_blank" class="hover:text-[#F2CC8F] transition">GitHub</a>
+                <span>&bull;</span>
+                <a href="mailto:inglerahul114@gmail.com" class="hover:text-[#F2CC8F] transition">Email</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        targetElement.scrollIntoView({
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            // Chart.js implementation for education scores
+            const ctx = document.getElementById('educationChart').getContext('2d');
+            
+            const educationData = {
+                bca: 8.59,  // CGPA out of 10
+                hsc: 59.00, // Percentage
+                ssc: 87.80  // Percentage
+            };
+
+            const chart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['SSC (%)', 'HSC (%)', 'BCA (CGPA x 10)'],
+                    datasets: [{
+                        label: 'Academic Score',
+                        data: [
+                            educationData.ssc, 
+                            educationData.hsc, 
+                            educationData.bca * 10 // Normalizing CGPA to a 100-point scale for comparison
+                        ],
+                        backgroundColor: [
+                            'rgba(242, 204, 143, 0.6)',
+                            'rgba(224, 122, 95, 0.6)',
+                            'rgba(129, 178, 154, 0.6)'
+                        ],
+                        borderColor: [
+                            'rgba(242, 204, 143, 1)',
+                            'rgba(224, 122, 95, 1)',
+                            'rgba(129, 178, 154, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: 'Score (out of 100)'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        if (context.label === 'BCA (CGPA x 10)') {
+                                            label += `${educationData.bca}/10 CGPA`;
+                                        } else {
+                                            label += `${context.parsed.y.toFixed(2)}%`;
+                                        }
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
